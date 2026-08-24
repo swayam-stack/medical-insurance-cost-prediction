@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Insurance Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Medical Insurance Cost Prediction</h1>
+
+        <p>
+            Estimate medical insurance costs using
+            machine learning.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <form action="/predict"
+              method="POST">
+
+
+            <!-- ============================= -->
+            <!-- PERSONAL INFORMATION -->
+            <!-- ============================= -->
+
+            <div class="section">
+
+                <h2 class="section-title">
+                    Personal Information
+                </h2>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               required>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- DEMOGRAPHIC INFORMATION -->
+            <!-- ============================= -->
+
+            <div class="section">
+
+                <h2 class="section-title">
+                    Demographic Information
+                </h2>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input type="number"
+                               id="age"
+                               name="age"
+                               min="18"
+                               max="80"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender"
+                                name="gender"
+                                required>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="height_cm">
+                            Height (cm)
+                        </label>
+
+                        <input type="number"
+                               id="height_cm"
+                               name="height_cm"
+                               step="0.1"
+                               min="100"
+                               max="250"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="weight_kg">
+                            Weight (kg)
+                        </label>
+
+                        <input type="number"
+                               id="weight_kg"
+                               name="weight_kg"
+                               step="0.1"
+                               min="20"
+                               max="200"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bmi">
+                            BMI
+                        </label>
+
+                        <input type="number"
+                               id="bmi"
+                               name="bmi"
+                               step="0.1"
+                               readonly
+                               required>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- LIFESTYLE INFORMATION -->
+            <!-- ============================= -->
+
+            <div class="section">
+
+                <h2 class="section-title">
+                    Lifestyle Information
+                </h2>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="smoking_status">
+                            Smoking Status
+                        </label>
+
+                        <select id="smoking_status"
+                                name="smoking_status"
+                                required>
+
+                            <option value="Never">
+                                Never
+                            </option>
+
+                            <option value="Former">
+                                Former
+                            </option>
+
+                            <option value="Current">
+                                Current
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="alcohol_consumption">
+                            Alcohol Consumption
+                        </label>
+
+                        <select id="alcohol_consumption"
+                                name="alcohol_consumption"
+                                required>
+
+                            <option value="No Alcohol">
+                                No Alcohol
+                            </option>
+
+                            <option value="Occasional">
+                                Occasional
+                            </option>
+
+                            <option value="Frequent">
+                                Frequent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="exercise_level">
+                            Exercise Level
+                        </label>
+
+                        <select id="exercise_level"
+                                name="exercise_level"
+                                required>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Moderate">
+                                Moderate
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- MEDICAL INFORMATION -->
+            <!-- ============================= -->
+
+            <div class="section">
+
+                <h2 class="section-title">
+                    Medical Information
+                </h2>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="blood_pressure">
+                            Blood Pressure
+                        </label>
+
+                        <select id="blood_pressure"
+                                name="blood_pressure"
+                                required>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Normal">
+                                Normal
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cholesterol">
+                            Cholesterol
+                        </label>
+
+                        <select id="cholesterol"
+                                name="cholesterol"
+                                required>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Normal">
+                                Normal
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="diabetes">
+                            Diabetes
+                        </label>
+
+                        <select id="diabetes"
+                                name="diabetes"
+                                required>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="pre_existing_condition">
+                            Pre-existing Condition
+                        </label>
+
+                        <select id="pre_existing_condition"
+                                name="pre_existing_condition"
+                                required>
+
+                            <option value="No Pre-existing Condition">
+                                No Pre-existing Condition
+                            </option>
+
+                            <option value="Asthma">
+                                Asthma
+                            </option>
+
+                            <option value="Hypertension">
+                                Hypertension
+                            </option>
+
+                            <option value="Heart Disease">
+                                Heart Disease
+                            </option>
+
+                            <option value="Cancer">
+                                Cancer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hospitalizations">
+                            Hospitalizations
+                        </label>
+
+                        <input type="number"
+                               id="hospitalizations"
+                               name="hospitalizations"
+                               min="0"
+                               max="4"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="previous_claims">
+                            Previous Claims
+                        </label>
+
+                        <input type="number"
+                               id="previous_claims"
+                               name="previous_claims"
+                               min="0"
+                               max="5"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="family_medical_history">
+                            Family Medical History
+                        </label>
+
+                        <select id="family_medical_history"
+                                name="family_medical_history"
+                                required>
+
+                            <option value="No Family History">
+                                No Family History
+                            </option>
+
+                            <option value="Diabetes">
+                                Diabetes
+                            </option>
+
+                            <option value="Hypertension">
+                                Hypertension
+                            </option>
+
+                            <option value="Heart Disease">
+                                Heart Disease
+                            </option>
+
+                            <option value="Asthma">
+                                Asthma
+                            </option>
+
+                            <option value="Cancer">
+                                Cancer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- OCCUPATION -->
+            <!-- ============================= -->
+
+            <div class="section">
+
+                <h2 class="section-title">
+                    Occupation
+                </h2>
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="occupation">
+                            Occupation
+                        </label>
+
+                        <select id="occupation"
+                                name="occupation"
+                                required>
+
+                            <option value="Driver / Transport Worker">
+                                Driver / Transport Worker
+                            </option>
+
+                            <option value="Government Employee">
+                                Government Employee
+                            </option>
+
+                            <option value="Healthcare Professional">
+                                Healthcare Professional
+                            </option>
+
+                            <option value="Manual / Physical Worker">
+                                Manual / Physical Worker
+                            </option>
+
+                            <option value="Office / IT Professional">
+                                Office / IT Professional
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                            <option value="Retired">
+                                Retired
+                            </option>
+
+                            <option value="Student">
+                                Student
+                            </option>
+
+                            <option value="Teacher / Professor">
+                                Teacher / Professor
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- SUBMIT -->
+            <!-- ============================= -->
+
+            <button type="submit"
+                    class="predict-button">
+
+                Predict Insurance Cost
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ============================= -->
+<!-- BMI CALCULATION -->
+<!-- ============================= -->
+
+<script>
+
+function calculateBMI() {
+
+    const height =
+        parseFloat(
+            document.getElementById("height_cm").value
+        );
+
+    const weight =
+        parseFloat(
+            document.getElementById("weight_kg").value
+        );
+
+
+    if (height > 0 && weight > 0) {
+
+        const heightInMeters =
+            height / 100;
+
+        const bmi =
+            weight /
+            (heightInMeters * heightInMeters);
+
+        document.getElementById("bmi").value =
+            bmi.toFixed(1);
+
+    }
+
+}
+
+
+document
+    .getElementById("height_cm")
+    .addEventListener(
+        "input",
+        calculateBMI
+    );
+
+
+document
+    .getElementById("weight_kg")
+    .addEventListener(
+        "input",
+        calculateBMI
+    );
+
+</script>
+
+
+</body>
+
+</html>

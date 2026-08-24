@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Insurance Prediction Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* ============================= */
+        /* PREDICTION SUMMARY */
+        /* ============================= */
+
+        .prediction-box {
+            text-align: center;
+        }
+
+        .prediction-amount {
+            font-size: 42px;
+            font-weight: 700;
+            margin: 15px 0 5px;
+        }
+
+        .prediction-period {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .prediction-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .prediction-item {
+            background: #f5f8fc;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .prediction-label {
+            font-size: 13px;
+            color: #58708a;
+            margin-bottom: 6px;
+        }
+
+        .prediction-value {
+            font-size: 19px;
+            font-weight: 700;
+            color: #1d4f73;
+        }
+
+
+        /* ============================= */
+        /* ACTION BUTTONS */
+        /* ============================= */
+
+        .report-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-bottom: 25px;
+        }
+
+        .print-button,
+        .back-button {
+            display: inline-block;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .print-button {
+            background: #1d4f73;
+            color: white;
+        }
+
+        .back-button {
+            background: #e9eef3;
+            color: #1d4f73;
+        }
+
+
+        /* ============================= */
+        /* MOBILE */
+        /* ============================= */
+
+        @media (max-width: 700px) {
+
+            .prediction-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .report-actions {
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* ============================= */
+        /* PRINT / PDF */
+        /* ============================= */
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
+
+            body {
+                background: white !important;
+                font-size: 11px;
+            }
+
+            .header {
+                padding: 15px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .header h1 {
+                font-size: 22px !important;
+                margin-bottom: 5px !important;
+            }
+
+            .header p {
+                font-size: 11px !important;
+            }
+
+            .result-card {
+                padding: 15px !important;
+                box-shadow: none !important;
+            }
+
+            .result-section {
+                margin-bottom: 12px !important;
+            }
+
+            .result-section h2 {
+                font-size: 15px !important;
+                padding-bottom: 5px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .info-grid {
+                gap: 6px !important;
+            }
+
+            .info-box {
+                padding: 7px !important;
+            }
+
+            .info-label {
+                font-size: 9px !important;
+            }
+
+            .info-value {
+                font-size: 11px !important;
+            }
+
+            .prediction-box {
+                padding: 12px !important;
+            }
+
+            .prediction-amount {
+                font-size: 27px !important;
+                margin: 5px 0 !important;
+            }
+
+            .prediction-period {
+                font-size: 10px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .prediction-breakdown {
+                gap: 6px !important;
+                margin-top: 8px !important;
+            }
+
+            .prediction-item {
+                padding: 7px !important;
+            }
+
+            .prediction-label {
+                font-size: 9px !important;
+            }
+
+            .prediction-value {
+                font-size: 13px !important;
+            }
+
+            .prediction-box p {
+                font-size: 9px !important;
+                margin: 5px 0 !important;
+            }
+
+            .report-actions {
+                display: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="header">
+
+    <h1>
+        Medical Insurance Prediction Report
+    </h1>
+
+    <p>
+        Machine learning based insurance cost estimate
+    </p>
+
+</div>
+
+
+<div class="result-card">
+
+
+    <!-- ============================= -->
+    <!-- PERSONAL INFORMATION -->
+    <!-- ============================= -->
+
+    <div class="result-section">
+
+        <h2>Personal Information</h2>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Full Name
+                </div>
+
+                <div class="info-value">
+                    {{ name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Email
+                </div>
+
+                <div class="info-value">
+                    {{ email }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Phone
+                </div>
+
+                <div class="info-value">
+                    {{ phone }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- HEALTH INFORMATION -->
+    <!-- ============================= -->
+
+    <div class="result-section">
+
+        <h2>Health Information</h2>
+
+        <div class="info-grid">
+
+
+            <div class="info-box">
+                <div class="info-label">Age</div>
+                <div class="info-value">{{ age }}</div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">Gender</div>
+                <div class="info-value">{{ gender }}</div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">Height</div>
+                <div class="info-value">
+                    {{ height_cm }} cm
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">Weight</div>
+                <div class="info-value">
+                    {{ weight_kg }} kg
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">BMI</div>
+                <div class="info-value">
+                    {{ bmi }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">Smoking Status</div>
+                <div class="info-value">
+                    {{ smoking_status }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Alcohol Consumption
+                </div>
+
+                <div class="info-value">
+                    {{ alcohol_consumption }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Exercise Level
+                </div>
+
+                <div class="info-value">
+                    {{ exercise_level }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Blood Pressure
+                </div>
+
+                <div class="info-value">
+                    {{ blood_pressure }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Cholesterol
+                </div>
+
+                <div class="info-value">
+                    {{ cholesterol }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Diabetes
+                </div>
+
+                <div class="info-value">
+                    {{ diabetes }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Pre-existing Condition
+                </div>
+
+                <div class="info-value">
+                    {{ pre_existing_condition }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Hospitalizations
+                </div>
+
+                <div class="info-value">
+                    {{ hospitalizations }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Previous Claims
+                </div>
+
+                <div class="info-value">
+                    {{ previous_claims }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Family Medical History
+                </div>
+
+                <div class="info-value">
+                    {{ family_medical_history }}
+                </div>
+            </div>
+
+
+            <div class="info-box">
+                <div class="info-label">
+                    Occupation
+                </div>
+
+                <div class="info-value">
+                    {{ occupation }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- PREDICTION -->
+    <!-- ============================= -->
+
+    <div class="prediction-box">
+
+        <h2>
+            Estimated Insurance Cost
+        </h2>
+
+
+        <div class="prediction-amount">
+            ₹{{ prediction }}
+        </div>
+
+
+        <div class="prediction-period">
+            Estimated Annual Cost
+        </div>
+
+
+        <div class="prediction-breakdown">
+
+
+            <div class="prediction-item">
+
+                <div class="prediction-label">
+                    Monthly Equivalent
+                </div>
+
+                <div class="prediction-value">
+                    ₹{{ "%.2f"|format(monthly_prediction) }}
+                </div>
+
+            </div>
+
+
+            <div class="prediction-item">
+
+                <div class="prediction-label">
+                    Quarterly Equivalent
+                </div>
+
+                <div class="prediction-value">
+                    ₹{{ "%.2f"|format(quarterly_prediction) }}
+                </div>
+
+            </div>
+
+
+            <div class="prediction-item">
+
+                <div class="prediction-label">
+                    Annual Prediction
+                </div>
+
+                <div class="prediction-value">
+                    ₹{{ prediction }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p>
+            Estimated using the trained
+            machine learning model.
+        </p>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- ACTION BUTTONS -->
+    <!-- ============================= -->
+
+    <div class="report-actions">
+
+        <button
+            onclick="window.print()"
+            class="print-button">
+
+            🖨️ Print / Save as PDF
+
+        </button>
+
+
+        <a href="/"
+           class="back-button">
+
+            Make Another Prediction
+
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

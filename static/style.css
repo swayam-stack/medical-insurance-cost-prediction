@@ -1,0 +1,258 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+    background: #173f5f;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+}
+
+.header p {
+    margin: 0;
+    font-size: 16px;
+}
+
+
+/* ================================
+   FORM CARD
+================================ */
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================================
+   SECTION
+================================ */
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 21px;
+    color: #173f5f;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+
+/* ================================
+   FORM GRID
+================================ */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+
+/* ================================
+   INPUTS
+================================ */
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #173f5f;
+}
+
+
+/* BMI */
+
+#bmi {
+    background: #eef2f7;
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+.predict-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #173f5f;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.predict-button:hover {
+    background: #0f2f47;
+}
+
+
+/* ================================
+   RESULT PAGE
+================================ */
+
+.result-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.result-section {
+    margin-bottom: 30px;
+}
+
+.result-section h2 {
+    color: #173f5f;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-box {
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* ================================
+   PREDICTION BOX
+================================ */
+
+.prediction-box {
+    text-align: center;
+    background: #eef5fb;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.prediction-box h2 {
+    border: none;
+    margin: 0 0 10px;
+    color: #173f5f;
+}
+
+.prediction-amount {
+    font-size: 38px;
+    font-weight: bold;
+    color: #173f5f;
+}
+
+
+/* ================================
+   BACK BUTTON
+================================ */
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #173f5f;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.back-button:hover {
+    background: #0f2f47;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+
+    .form-grid,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .prediction-amount {
+        font-size: 30px;
+    }
+}
